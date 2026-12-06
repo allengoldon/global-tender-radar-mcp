@@ -1,0 +1,88 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Global Public Tender Opportunities",
+      "transformation": {
+        "fields": [
+          "priority_score",
+          "urgency_tier",
+          "source",
+          "notice_id",
+          "title",
+          "buyer_name",
+          "country",
+          "stage",
+          "estimated_value",
+          "currency",
+          "deadline_date",
+          "days_until_deadline",
+          "matched_keywords",
+          "notice_url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "priority_score": {
+            "label": "Score",
+            "format": "number"
+          },
+          "urgency_tier": {
+            "label": "Urgency",
+            "format": "text"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "notice_id": {
+            "label": "Notice ID",
+            "format": "text"
+          },
+          "title": {
+            "label": "Tender Title",
+            "format": "text"
+          },
+          "buyer_name": {
+            "label": "Buyer / Agency",
+            "format": "text"
+          },
+          "country": {
+            "label": "Country",
+            "format": "text"
+          },
+          "stage": {
+            "label": "Stage",
+            "format": "text"
+          },
+          "estimated_value": {
+            "label": "Est. Value",
+            "format": "number"
+          },
+          "currency": {
+            "label": "Currency",
+            "format": "text"
+          },
+          "deadline_date": {
+            "label": "Deadline (UTC)",
+            "format": "text"
+          },
+          "days_until_deadline": {
+            "label": "Days Left",
+            "format": "number"
+          },
+          "matched_keywords": {
+            "label": "Matched Keywords",
+            "format": "array"
+          },
+          "notice_url": {
+            "label": "Official Notice",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

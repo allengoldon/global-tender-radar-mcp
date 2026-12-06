@@ -1,0 +1,121 @@
+{
+  "title": "Global Public Procurement & Tender Radar Input",
+  "description": "Configure keywords, official public procurement sources, stages, lookback window, and filtering criteria for UK Find a Tender Service (OCDS) and World Bank Procurement Notices.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Primary Search Query",
+      "type": "string",
+      "description": "Primary search term sent to supported procurement APIs and used for relevance matching (for example: software, cloud, cybersecurity, infrastructure).",
+      "editor": "textfield",
+      "default": "software",
+      "prefill": "software"
+    },
+    "keywords": {
+      "title": "Additional Keywords",
+      "type": "array",
+      "description": "Optional list of keywords matched against tender titles, descriptions, categories, and CPV descriptions (OR-matched alongside the primary query).",
+      "editor": "stringList",
+      "default": [
+        "software",
+        "cloud",
+        "data"
+      ],
+      "prefill": [
+        "software",
+        "cloud",
+        "data"
+      ]
+    },
+    "sources": {
+      "title": "Procurement Sources",
+      "type": "array",
+      "description": "Official public procurement APIs to query. Supported values: uk_fts (UK Find a Tender Service OCDS) and world_bank (World Bank Procurement Notices).",
+      "editor": "stringList",
+      "default": [
+        "uk_fts",
+        "world_bank"
+      ],
+      "prefill": [
+        "uk_fts",
+        "world_bank"
+      ]
+    },
+    "stages": {
+      "title": "Procurement Stages",
+      "type": "array",
+      "description": "Lifecycle stages to include. Supported values: tender (active solicitations/REOI/IFB/RFP), planning (pipeline/GPN), award (contract awards).",
+      "editor": "stringList",
+      "default": [
+        "tender",
+        "planning"
+      ],
+      "prefill": [
+        "tender",
+        "planning"
+      ]
+    },
+    "countries": {
+      "title": "Country Filter (Optional)",
+      "type": "array",
+      "description": "Optional country names or ISO shortcuts to include (for example: United Kingdom, UK, Kenya, India, Uzbekistan). Leave empty for global coverage.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "minValueAmount": {
+      "title": "Minimum Estimated Value",
+      "type": "integer",
+      "description": "Minimum disclosed contract value in notice native currency (0 disables the value floor and retains notices with undisclosed values).",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "lookbackDays": {
+      "title": "Lookback Window (Days)",
+      "type": "integer",
+      "description": "Number of days to look back for newly published or updated procurement notices.",
+      "editor": "number",
+      "default": 30,
+      "prefill": 30,
+      "minimum": 1,
+      "maximum": 365
+    },
+    "onlyOpen": {
+      "title": "Only Open Opportunities",
+      "type": "boolean",
+      "description": "When enabled, excludes contract awards and notices whose submission deadline has already passed.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "maxPagesPerSource": {
+      "title": "Max API Pages Per Source",
+      "type": "integer",
+      "description": "Upper limit on paginated API requests per procurement source (each page triggers one tender-source-query PPE event).",
+      "editor": "number",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "maxOutputItems": {
+      "title": "Max Output Tenders",
+      "type": "integer",
+      "description": "Maximum number of ranked, deduplicated tender notices to enrich and emit to the dataset.",
+      "editor": "number",
+      "default": 20,
+      "prefill": 20,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "maxBudgetCents": {
+      "title": "Optional Budget Cap (USD Cents)",
+      "type": "integer",
+      "description": "Optional soft budget cap in US cents (for example: 25 means $0.25). Leave at 0 to inherit Apify platform spending limits.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,22 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Global Public Procurement & Tender Radar Output",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "title": "Run Summary (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    },
+    "brief": {
+      "type": "string",
+      "title": "Executive Tender Brief (Markdown)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/TENDER_BRIEF.md"
+    },
+    "tenders": {
+      "type": "string",
+      "title": "Enriched Tender Notices Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
