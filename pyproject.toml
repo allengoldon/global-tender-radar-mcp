@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "global-tender-radar-mcp"
+version = "0.1.0"
+description = "Global public procurement and government tender radar across UK Find a Tender (OCDS) and World Bank APIs with JSON-RPC 2.0 MCP server and Apify PPE support."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "DevPulse Labs"}]
+keywords = ["mcp", "model-context-protocol", "procurement", "government-tenders", "ocds", "world-bank", "apify"]
+dependencies = []
+
+[project.optional-dependencies]
+apify = ["apify>=2.0.0,<5.0.0"]
+
+[project.urls]
+Homepage = "https://apify.com/devpulse_labs/global-tender-radar-mcp"
+Repository = "https://github.com/allengoldon/global-tender-radar-mcp"
+
+[project.scripts]
+global-tender-radar-mcp = "src.main:main"
+global-tender-radar-mcp-server = "src.mcp_server:run_mcp_stdio"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
