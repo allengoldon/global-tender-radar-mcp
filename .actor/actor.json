@@ -13,5 +13,14 @@
   "storages": {
     "dataset": "./dataset_schema.json"
   },
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "seoTitle": "Global Government Tender & Procurement Radar MCP",
+  "seoDescription": "Zero-config public procurement MCP monitoring UK Find a Tender OCDS and World Bank tender notices with deadline urgency scoring and no API keys.",
+  "categories": [
+    "MCP_SERVER",
+    "BUSINESS",
+    "LEAD_GENERATION",
+    "AI"
+  ],
+  "readme": "../README.md"
 }

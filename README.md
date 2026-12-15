@@ -1,10 +1,45 @@
 # Global Public Procurement & Tender Radar (UK FTS + World Bank) MCP
 
-**Quick Try (Zero-Clone):** `uvx --from git+https://github.com/allengoldon/global-tender-radar-mcp global-tender-radar-mcp --mcp` *(run `--help` for CLI flags, or `pip install git+https://github.com/allengoldon/global-tender-radar-mcp`)*
-
 Monitor live government and multilateral public procurement opportunities across the **UK Find a Tender Service (OCDS 1.1 API)** and **World Bank Procurement Notices API v2** from a single Apify Actor, standalone CLI, or **Model Context Protocol (MCP)** stdio server.
 
+> **Run 24×7 Hosted or Upgrade Your Workflow:**
+> - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/global-tender-radar-mcp`)](https://apify.com/devpulse_labs/global-tender-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/global-tender-radar-mcp) · [GitHub Source](https://github.com/allengoldon/global-tender-radar-mcp)
+> - **Ship Production GovTech & Procurement MCP Servers Faster?** → [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit)
+> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
+> - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
+
 Built for B2B sales intelligence, govtech/capture teams, consulting firms, and AI agents that need structured, deduplicated, urgency-scored public tenders without brittle scraping, API keys, or personal data risk.
+
+---
+
+## Live Sample Output (Real Engine JSON + `TENDER_BRIEF.md`)
+
+Running `global-tender-radar-mcp` normalizes UK Find a Tender OCDS releases and World Bank procurement notices into urgency-ranked B2B capture targets:
+
+```json
+{
+  "source": "uk_fts",
+  "notice_id": "ocds-h6vhtk-048219",
+  "title": "Cloud Security Telemetry & Zero-Trust SOC Modernization",
+  "buyer_name": "Cabinet Office Digital Commercial Directorate",
+  "country": "United Kingdom",
+  "stage": "tender",
+  "estimated_value": 2400000.0,
+  "currency": "GBP",
+  "deadline_date": "2027-01-12T17:00:00Z",
+  "days_until_deadline": 14,
+  "urgency_tier": "high",
+  "matched_keywords": ["cloud", "software"],
+  "priority_score": 88.5,
+  "notice_url": "https://www.find-tender.service.gov.uk/Notice/048219-2026"
+}
+```
+
+Sample `TENDER_BRIEF.md` Top Ranked Opportunities:
+
+| # | Score | Urgency | Source | Country | Est. Value | Deadline (UTC) | Title |
+| ---: | ---: | --- | --- | --- | --- | --- | --- |
+| 1 | 88.5 | high | `uk_fts` | United Kingdom | GBP 2,400,000 | 2027-01-12 (14d) | [Cloud Security Telemetry & Zero-Trust SOC Modernization](https://www.find-tender.service.gov.uk/Notice/048219-2026) |
 
 ---
 
@@ -124,12 +159,9 @@ python3 -B -m unittest discover -s tests -v
 
 ---
 
-## Hosted Cloud MCP & Companion DevPulse Labs Tools
+## Upgrade to Production Automation, White-Label Packs & 24×7 Hosted MCP
 
-- **Run Hosted on Apify Store:** [Apify Actor (`devpulse_labs/global-tender-radar-mcp`)](https://apify.com/devpulse_labs/global-tender-radar-mcp) — Pay-Per-Event pricing with a free tier.
-- **One-Click Hosted MCP Endpoint:** [`https://mcp.apify.com/?actors=devpulse_labs/global-tender-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/global-tender-radar-mcp) *(connect Claude Desktop, Cursor, or Windsurf using your Apify API token via `@apify/actors-mcp-server`).*
-- **Build Your Own Hardened MCP Servers:** [**MCP Server & AI Agent Guardrail Production Starter Kit (`$29` Starter / `$49` Pro)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript ESM `stdio` + Streamable HTTP templates with SSRF DNS-pinning, token-bucket rate limiting, prompt-injection quarantine, and micro-USD budget circuit breakers.
-- **Clip Web Tables & Technical Docs Offline:** [**Web Table & Docs Clipper Pro (`$19` Personal / `$49` Team)**](https://havsoul.gumroad.com/l/web-table-docs-clipper-pro) — 100% client-side Chrome extension (`connect-src 'none'`) exporting HTML tables (`colspan`/`rowspan`) & docs to GFM Markdown, deduplicated JSON, and Excel-safe UTF-8 CSV.
-- **Audit Websites for AI Search (GEO/SEO):** [**AI Search GEO/SEO Agency Delivery Kit (`$29` Solo / `$59` Agency)**](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit) + free browser [**DevPulse GEO Tools (`llms.txt`, 14 AI Bots `robots.txt` & JSON-LD)**](https://allengoldon.github.io/llms-txt-geo-tools/).
-- **Save 60%+ With the Flagship Bundle:** [**DevPulse All-Access Bundle (`$99` Solo / `$149` Agency Unlimited)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) **(`LIVE!`)** — flagship B2B engineering kits + Unified Audit Runner + All-18 Live Apify MCP Enterprise Bridge.
-- **Full Ecosystem Hub:** Explore all 24 MCP servers (18 live on Apify), 13 live Gumroad packs, 16 zero-upload browser suites, 2 live Chrome Web Store extensions, and 1 GitHub Action at [github.com/allengoldon](https://github.com/allengoldon).
+- **Vertical Toolkit:** [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript MCP server templates (`stdio` + Streamable HTTP) with SSRF DNS-pinning, Zero-PII scrubbing, and PPE budget circuit breakers.
+- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock the [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
+- **Automated GitHub CI/CD PR Blocking Gate:** Enforce OpenAPI diffs, security headers, `llms.txt`, and SSRF checks on every PR with [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate).
+- **24×7 Hosted Cloud MCP & Apify Store:** Run zero-config scheduled jobs on [Apify Store (`devpulse_labs/global-tender-radar-mcp`)](https://apify.com/devpulse_labs/global-tender-radar-mcp) or wire Claude Desktop, Cursor, and Windsurf directly to [`https://mcp.apify.com/?actors=devpulse_labs/global-tender-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/global-tender-radar-mcp) · [GitHub Source](https://github.com/allengoldon/global-tender-radar-mcp).
