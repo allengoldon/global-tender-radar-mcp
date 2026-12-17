@@ -1,5 +1,7 @@
 # Global Public Procurement & Tender Radar (UK FTS + World Bank) MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-allengoldon-global-tender-radar-mcp-62b31795/badge.svg)](https://www.tensorblock.co/mcp/servers/github-allengoldon-global-tender-radar-mcp-62b31795)
+
 Monitor live government and multilateral public procurement opportunities across the **UK Find a Tender Service (OCDS 1.1 API)** and **World Bank Procurement Notices API v2** from a single Apify Actor, standalone CLI, or **Model Context Protocol (MCP)** stdio server.
 
 > **Run 24×7 Hosted or Upgrade Your Workflow:**
