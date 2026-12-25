@@ -1,14 +1,12 @@
 # Global Public Procurement & Tender Radar (UK FTS + World Bank) MCP
 
-Monitor live government and multilateral public procurement opportunities across the **UK Find a Tender Service (OCDS 1.1 API)** and **World Bank Procurement Notices API v2** from a single Apify Actor, standalone CLI, or **Model Context Protocol (MCP)** stdio server.
+**Monitor live government and multilateral procurement tenders across the official UK Find a Tender Service (OCDS 1.1 API) and World Bank Procurement Notices API v2 with deadline urgency scoring, value filtering, and cross-source deduplication — zero scraping, zero API keys.**
 
-> **Run 24×7 Hosted or Upgrade Your Workflow:**
-> - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/global-tender-radar-mcp`)](https://apify.com/devpulse_labs/global-tender-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/global-tender-radar-mcp) · [GitHub Source](https://github.com/allengoldon/global-tender-radar-mcp)
-> - **Ship Production GovTech & Procurement MCP Servers Faster?** → [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit)
-> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
-> - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
+| ☁️ Try Hosted Cloud MCP (24×7) | ⚡ Run Zero-Install via `uvx` | 📄 White-Label Preview & Starter Kit |
+| --- | --- | --- |
+| [**Launch on Apify Cloud MCP →**](https://mcp.apify.com/?actors=devpulse_labs/global-tender-radar-mcp)<br>[Apify Store (`devpulse_labs`)](https://apify.com/devpulse_labs/global-tender-radar-mcp) | [**Copy `.vscode/mcp.json` & `uvx` →**](#quick-start-zero-install-uvx--ide-mcp-setup)<br>[GitHub Source](https://github.com/allengoldon/global-tender-radar-mcp) | [**Preview White-Label RegTech PDF (`Cmd/Ctrl+P`) →**](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html)<br>[**Buy MCP Starter Kit ($29/$49)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) · [**All-Access ($99/$149)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) |
 
-Built for B2B sales intelligence, govtech/capture teams, consulting firms, and AI agents that need structured, deduplicated, urgency-scored public tenders without brittle scraping, API keys, or personal data risk.
+> **Free Browser Sandboxes, Playbook & CI Gate:** [**Free MCP Client Sandbox Tester**](https://allengoldon.github.io/mcp-client-sandbox-tester/) · [**Free n8n Workflow JSON Auditor Studio**](https://allengoldon.github.io/n8n-workflow-json-auditor-studio/) · [**MCP Server SSRF & DNS-Pinning Production Guide**](https://allengoldon.github.io/guides/mcp-server-ssrf-dns-pinning-production-guide.html) · [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
 
 ---
 
@@ -43,67 +41,21 @@ Sample `TENDER_BRIEF.md` Top Ranked Opportunities:
 
 ---
 
-## Key Capabilities
+## Quick Start: Zero-Install `uvx` & IDE MCP Setup
 
-- **100% Official Public APIs (Zero API Keys, Zero Scraping):**
-  - **UK Find a Tender Service (OCDS):** `https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages` (UK Open Government Licence v3.0).
-  - **World Bank Procurement Notices:** `https://search.worldbank.org/api/v2/procnotices` (World Bank Open Data).
-- **Unified Schema & Cross-Notice Deduplication:** Normalizes OCDS releases and World Bank procurement notices (REOI, IFB, RFP, GPN, Awards) into a consistent schema and collapses duplicate re-publications.
-- **Urgency & Priority Scoring (0–100):** Automatically classifies deadlines (`critical`, `high`, `medium`, `low`, `rolling`, `closed`) and ranks opportunities by keyword relevance, proposal window, disclosed contract value, and metadata completeness.
-- **Executive Markdown Brief (`TENDER_BRIEF.md`):** Generates a ready-to-share procurement intelligence report alongside the structured Apify Dataset and `OUTPUT` JSON summary.
-- **Zero-PII Compliance by Design:** Extracts organization-level buyer/agency names only. Personal contact fields (`contactPoint`, `contact_name`, `contact_email`, `contact_phone_no`) are excluded, and HTML/free-text excerpts are stripped and redacted for embedded emails and phone numbers.
-- **SSRF-Hardened Networking:** Enforces HTTPS-only connections to the official allowlisted procurement hosts, blocks private/loopback/link-local/metadata IP resolutions, validates redirects, and caps response sizes.
-- **Exact Micro-USD PPE Ledger:** Supports Apify Pay-Per-Event (PPE) billing with `math.isfinite()` protection for Unlimited platform runs and graceful soft-stopping under finite budget caps.
+No third-party dependencies required for local CLI or MCP mode (Python 3.9+ standard library only).
 
----
-
-## Pay-Per-Event (PPE) Pricing
-
-| Event Name | Description | Unit Price (USD) |
-| --- | --- | ---: |
-| `apify-actor-start` | Charged once per Actor run initialization | `$0.005` |
-| `tender-source-query` | Charged per paginated official procurement API request | `$0.010` |
-| `tender-notice-enriched` | Charged per deduplicated, scored tender notice emitted | `$0.003` |
-
-Example run (2 sources x 2 pages = 4 API queries, 20 enriched tenders): `$0.005 + 4 × $0.010 + 20 × $0.003 = $0.105`.
-
----
-
-## Input Configuration
-
-| Field | Type | Default | Description |
-| --- | --- | --- | --- |
-| `query` | string | `"software"` | Primary search query sent to supported APIs and relevance matcher. |
-| `keywords` | stringList | `["software", "cloud", "data"]` | Additional OR-matched keywords across titles, descriptions, categories, and CPV codes. |
-| `sources` | stringList | `["uk_fts", "world_bank"]` | Official procurement feeds to poll (`uk_fts`, `world_bank`). |
-| `stages` | stringList | `["tender", "planning"]` | Procurement lifecycle stages (`tender`, `planning`, `award`). |
-| `countries` | stringList | `[]` | Optional country filter (e.g., `United Kingdom`, `UK`, `Kenya`, `Uzbekistan`). |
-| `minValueAmount` | integer | `0` | Minimum disclosed estimated value in native currency (`0` keeps undisclosed notices). |
-| `lookbackDays` | integer | `30` | Lookback window in days (`1`–`365`). |
-| `onlyOpen` | boolean | `true` | Excludes contract awards and notices whose submission deadline has passed. |
-| `maxPagesPerSource` | integer | `2` | Maximum paginated API requests per source (`1`–`10`). |
-| `maxOutputItems` | integer | `20` | Maximum ranked tenders emitted (`1`–`200`). |
-| `maxBudgetCents` | integer | `0` | Optional soft budget cap in USD cents (`0` inherits Apify spending limit). |
-
----
-
-## Output Artifacts
-
-1. **Dataset (`items`):** Ranked, deduplicated tender notice objects containing `priority_score`, `urgency_tier`, `source`, `notice_id`, `external_id`, `title`, `summary`, `buyer_name`, `country`, `stage`, `estimated_value`, `currency`, `published_date`, `deadline_date`, `days_until_deadline`, `matched_keywords`, `cpv_codes`, and `notice_url`.
-2. **Key-Value Store `OUTPUT`:** Full JSON execution report with per-source telemetry, deduplication counts, PPE billing breakdown, and returned tenders.
-3. **Key-Value Store `TENDER_BRIEF.md`:** Executive Markdown brief with source coverage table, ranked opportunity table, and top-10 action cards.
-
----
-
-## Local CLI Usage
-
-No third-party dependencies are required for local CLI or MCP mode (Python 3.9+ standard library only).
+### 1. Run Immediately via `uvx` (Zero Clone)
 
 ```bash
-# Search live UK FTS + World Bank software tenders (JSON output)
-python3 -B -m src.main --query "software" --max-output-items 10
+# Search live UK FTS + World Bank software & cloud tenders via uvx
+uvx --from git+https://github.com/allengoldon/global-tender-radar-mcp \
+  global-tender-radar-mcp \
+  --query "cloud" \
+  --keywords "cloud,cybersecurity,software" \
+  --format markdown
 
-# Emit an executive Markdown brief to stdout and save both artifacts
+# Local CLI run exporting JSON + TENDER_BRIEF.md
 python3 -B -m src.main \
   --query "cloud" \
   --keywords "cloud,cybersecurity,data" \
@@ -114,40 +66,96 @@ python3 -B -m src.main \
   --output-md ./out/TENDER_BRIEF.md
 ```
 
----
-
-## MCP Server Integration (JSON-RPC 2.0 over stdio)
-
-Start the MCP server directly:
-
-```bash
-python3 -B -m src.main --mcp
-```
-
-Example MCP client configuration (Claude Desktop / Cursor / Windsurf):
+### 2. VS Code (`.vscode/mcp.json`)
 
 ```json
 {
-  "mcpServers": {
+  "servers": {
     "global-tender-radar": {
-      "command": "python3",
-      "args": ["-B", "-m", "src.main", "--mcp"],
-      "cwd": "/path/to/global-tender-radar-mcp"
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/allengoldon/global-tender-radar-mcp",
+        "global-tender-radar-mcp",
+        "--mcp"
+      ]
     }
   }
 }
 ```
 
-### Exposed MCP Tools
+### 3. Claude Desktop / Cursor / Windsurf (`mcp.json`)
 
-- `search_global_tenders`: Queries UK FTS + World Bank APIs and returns ranked, deduplicated tender JSON plus PPE ledger telemetry.
-- `get_tender_brief`: Returns an executive Markdown procurement brief ready for Slack, email, or capture review.
-- `list_supported_sources`: Returns static catalog metadata, official API endpoints, licensing, and zero-PII policy.
+```json
+{
+  "mcpServers": {
+    "global-tender-radar": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/allengoldon/global-tender-radar-mcp",
+        "global-tender-radar-mcp",
+        "--mcp"
+      ]
+    }
+  }
+}
+```
 
-### Exposed MCP Resources
+### 4. Hosted Cloud MCP (24×7 Zero-Maintenance)
 
-- `tender-radar://sources`: JSON catalog of supported official public procurement APIs.
-- `tender-radar://pricing`: JSON Pay-Per-Event pricing schedule.
+- **One-Click Cloud MCP:** [`https://mcp.apify.com/?actors=devpulse_labs/global-tender-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/global-tender-radar-mcp)
+- **Apify Store Actor:** [`https://apify.com/devpulse_labs/global-tender-radar-mcp`](https://apify.com/devpulse_labs/global-tender-radar-mcp)
+
+---
+
+## Free CLI/MCP vs. Commercial Production Kits ($29–$49 / $99–$149 Bundle)
+
+| Capability | Free Open-Source CLI & MCP (MIT) | [MCP Production Starter Kit ($29 Starter / $49 Pro)](https://havsoul.gumroad.com/l/mcp-production-starter-kit) | [DevPulse All-Access Bundle ($99 Solo / $149 Team)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) |
+| --- | :---: | :---: | :---: |
+| Live UK FTS (OCDS) + World Bank Procurement JSON + `TENDER_BRIEF.md` | ✅ | ✅ | ✅ |
+| `uvx` Stdio MCP Server + Apify Cloud MCP integration | ✅ | ✅ | ✅ |
+| **5 Hardened Python & TypeScript MCP Server Templates (DNS-Pinned SSRF + PPE Guards)** | — | ✅ | ✅ |
+| **White-label Print/PDF Compliance Dossiers & n8n B2B Automation Packs** ([Live Preview](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html)) | — | — | ✅ |
+| **All 10+ GovTech, RegTech, DevSecOps, AI FinOps & MCP Starter Kits (Save 60%+)** | — | — | ✅ |
+| **Pricing Model** | Free (MIT) / Pay-Per-Event on Apify | **One-time purchase (Commercial source license)** | **One-time purchase (All future v1.x updates)** |
+
+---
+
+## Key Capabilities
+
+- **100% Official Public APIs (Zero API Keys, Zero Scraping):**
+  - **UK Find a Tender Service (OCDS):** `https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages` (UK Open Government Licence v3.0).
+  - **World Bank Procurement Notices:** `https://search.worldbank.org/api/v2/procnotices` (World Bank Open Data).
+- **Unified Schema, Deduplication & Urgency Scoring (0–100):** Normalizes OCDS releases and World Bank notices (REOI, IFB, RFP, GPN, Awards), collapses duplicates, and scores deadlines (`critical`, `high`, `medium`, `low`, `rolling`).
+- **Zero-PII & SSRF Hardening:** Excludes personal buyer contact fields (`contactPoint`, `contact_email`, `contact_phone_no`), enforces HTTPS allowlist strictly to official procurement hosts, validates redirects, and supports exact micro-USD PPE budget soft-stops.
+
+---
+
+## Pay-Per-Event (PPE) Pricing & Input Configuration
+
+| Event Name | Description | Unit Price (USD) |
+| --- | --- | ---: |
+| `apify-actor-start` | Charged once per Actor run initialization | `$0.005` |
+| `tender-source-query` | Charged per paginated official procurement API request | `$0.010` |
+| `tender-notice-enriched` | Charged per deduplicated, scored tender notice emitted | `$0.003` |
+
+Example run (4 API queries + 20 enriched tenders): `$0.005 + 4 × $0.010 + 20 × $0.003 = $0.105`.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `query` / `keywords` | string / stringList | `"software"` / `["software","cloud","data"]` | Primary query and OR-matched keywords across titles/CPV codes. |
+| `sources` / `stages` | stringList | `["uk_fts","world_bank"]` / `["tender","planning"]` | Procurement feeds and lifecycle stages. |
+| `countries` / `minValueAmount` | stringList / integer | `[]` / `0` | Country filter and minimum disclosed contract value. |
+| `lookbackDays` / `onlyOpen` | integer / boolean | `30` / `true` | Lookback window (`1`–`365`d) and open-deadline filter. |
+| `maxOutputItems` / `maxBudgetCents` | integer | `20` / `0` | Max ranked notices (`1`–`200`) and optional soft budget cap. |
+
+### Exposed MCP Tools & Resources
+
+- **Tools:** `search_global_tenders`, `get_tender_brief`, `list_supported_sources`
+- **Resources:** `tender-radar://sources`, `tender-radar://pricing`
+- **Output Artifacts:** Apify Dataset (`items`), Key-Value Store `OUTPUT`, Key-Value Store `TENDER_BRIEF.md`.
 
 ---
 
@@ -161,7 +169,7 @@ python3 -B -m unittest discover -s tests -v
 
 ## Upgrade to Production Automation, White-Label Packs & 24×7 Hosted MCP
 
-- **Vertical Toolkit:** [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript MCP server templates (`stdio` + Streamable HTTP) with SSRF DNS-pinning, Zero-PII scrubbing, and PPE budget circuit breakers.
-- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock the [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
-- **Automated GitHub CI/CD PR Blocking Gate:** Enforce OpenAPI diffs, security headers, `llms.txt`, and SSRF checks on every PR with [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate).
+- **Vertical Toolkit:** [**MCP Production Starter Kit ($29 Starter / $49 Pro)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript MCP server templates (`stdio` + Streamable HTTP) with SSRF DNS-pinning, Zero-PII scrubbing, and PPE budget circuit breakers ([**White-Label PDF Preview**](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html) — `Cmd/Ctrl+P`).
+- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
+- **Automated GitHub CI/CD PR Blocking Gate:** Install [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate) ([Source](https://github.com/allengoldon/devpulse-ai-ready-pr-gate)).
 - **24×7 Hosted Cloud MCP & Apify Store:** Run zero-config scheduled jobs on [Apify Store (`devpulse_labs/global-tender-radar-mcp`)](https://apify.com/devpulse_labs/global-tender-radar-mcp) or wire Claude Desktop, Cursor, and Windsurf directly to [`https://mcp.apify.com/?actors=devpulse_labs/global-tender-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/global-tender-radar-mcp) · [GitHub Source](https://github.com/allengoldon/global-tender-radar-mcp).
