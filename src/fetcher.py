@@ -9,6 +9,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from typing import Any, Callable, Dict, FrozenSet, Iterable, Optional, Tuple, Union
 
 ALLOWED_PUBLIC_HOSTS: FrozenSet[str] = frozenset(
@@ -161,6 +162,34 @@ class _AllowlistedRedirectHandler(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, target)
 
 
+def _decode_bounded_response(raw: bytes, content_encoding: str, max_bytes: int, url: str) -> bytes:
+    """Safely decompress gzip/deflate responses while enforcing a hard memory ceiling."""
+    enc = (content_encoding or "").strip().lower()
+    if "gzip" in enc or (len(raw) >= 2 and raw[:2] == b"\x1f\x8b"):
+        decomp = zlib.decompressobj(16 + zlib.MAX_WBITS)
+    elif "deflate" in enc:
+        decomp = zlib.decompressobj(zlib.MAX_WBITS)
+    else:
+        return raw
+
+    out = bytearray()
+    chunk_size = 65536
+    view = memoryview(raw)
+    try:
+        for offset in range(0, len(view), chunk_size):
+            piece = decomp.decompress(view[offset : offset + chunk_size], max_bytes - len(out) + 1)
+            out.extend(piece)
+            if len(out) > max_bytes or decomp.unconsumed_tail:
+                raise FetchError(f"Decompressed response from {url} exceeded {max_bytes} bytes.")
+        tail = decomp.flush(max_bytes - len(out) + 1)
+        out.extend(tail)
+        if len(out) > max_bytes:
+            raise FetchError(f"Decompressed response from {url} exceeded {max_bytes} bytes.")
+        return bytes(out)
+    except zlib.error as exc:
+        raise FetchError(f"Failed decompressing {enc or 'gzip'} payload from {url}: {exc}") from exc
+
+
 class SafeHttpFetcher:
     """Retry-capable, SSRF-protected JSON fetcher for official public APIs."""
 
@@ -211,6 +240,7 @@ class SafeHttpFetcher:
                 safe_url,
                 headers={
                     "Accept": "application/json",
+                    "Accept-Encoding": "gzip, deflate",
                     "User-Agent": self.user_agent,
                 },
                 method="GET",
@@ -222,7 +252,10 @@ class SafeHttpFetcher:
                         raise FetchError(
                             f"Response from {safe_url} exceeded {self.max_response_bytes} bytes."
                         )
-                    text = body.decode("utf-8", errors="replace")
+                    resp_headers = getattr(resp, "headers", None)
+                    encoding = resp_headers.get("Content-Encoding", "") if resp_headers else ""
+                    decoded = _decode_bounded_response(body, encoding, self.max_response_bytes, safe_url)
+                    text = decoded.decode("utf-8", errors="replace")
                     try:
                         return json.loads(text)
                     except json.JSONDecodeError as exc:

@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import contextlib
+import gzip
 import io
 import unittest
 from pathlib import Path
 from typing import Any
 
 from src.engine import RadarEngine
-from src.fetcher import FetchError, SSRFBlockedError, validate_public_https_url
+from src.fetcher import FetchError, SSRFBlockedError, _decode_bounded_response, validate_public_https_url
 from src.main import main as cli_main
 from src.mcp_server import TenderRadarMcpServer
 from src.models import RadarConfig
@@ -98,6 +99,15 @@ class TestBoundaryContracts(unittest.TestCase):
             {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "does_not_exist", "arguments": {}}}
         )
         self.assertTrue("error" in unknown_tool or unknown_tool.get("result", {}).get("isError") is True)
+
+    def test_bounded_gzip_decompression_and_zip_bomb_cap(self) -> None:
+        raw_json = b'{"releases": [{"id": "ocds-1"}]}'
+        gz_payload = gzip.compress(raw_json)
+        self.assertEqual(_decode_bounded_response(gz_payload, "gzip", 4096, "https://search.worldbank.org/api"), raw_json)
+
+        bomb = gzip.compress(b"A" * 100_000)
+        with self.assertRaises(FetchError):
+            _decode_bounded_response(bomb, "gzip", 2048, "https://search.worldbank.org/api")
 
 
 if __name__ == "__main__":
