@@ -22,5 +22,6 @@
     "LEAD_GENERATION",
     "AI"
   ],
-  "readme": "../README.md"
+  "readme": "../README.md",
+  "webServerMcpPath": "/mcp"
 }

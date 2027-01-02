@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
 from src.engine import RadarEngine
-from src.mcp_server import run_mcp_stdio
+from src.mcp_server import run_mcp_http, run_mcp_stdio
 from src.models import RadarConfig, SUPPORTED_SOURCES, SUPPORTED_STAGES
 
 
@@ -111,6 +111,23 @@ def build_arg_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Run as a JSON-RPC 2.0 stdio Model Context Protocol (MCP) server.",
     )
+    parser.add_argument(
+        "--mcp-http",
+        action="store_true",
+        help="Run as a Hosted JSON-RPC 2.0 HTTP MCP server (default 127.0.0.1:8080).",
+    )
+    parser.add_argument(
+        "--http-host",
+        type=str,
+        default="127.0.0.1",
+        help="Bind host for --mcp-http mode.",
+    )
+    parser.add_argument(
+        "--http-port",
+        type=int,
+        default=8080,
+        help="Bind port for --mcp-http mode.",
+    )
     return parser
 
 
@@ -149,6 +166,8 @@ def run_cli(
 
     if args.mcp:
         return run_mcp_stdio(engine=engine)
+    if args.mcp_http:
+        return run_mcp_http(host=args.http_host, port=args.http_port, engine=engine)
 
     config = _config_from_cli_args(args)
     active_engine = engine or RadarEngine()
@@ -181,6 +200,14 @@ async def run_apify_actor() -> None:
     from apify import Actor  # type: ignore[import-not-found]
 
     async with Actor:
+        if os.environ.get("APIFY_META_ORIGIN", "").strip().upper() == "STANDBY":
+            standby_port = int(os.environ.get("ACTOR_STANDBY_PORT", "8080"))
+            Actor.log.info(
+                f"Starting Global Tender Radar Hosted MCP HTTP server on 0.0.0.0:{standby_port}"
+            )
+            await asyncio.to_thread(run_mcp_http, "0.0.0.0", standby_port, RadarEngine())
+            return
+
         raw_input = await Actor.get_input() or {}
         config = RadarConfig.from_input(
             raw_input,

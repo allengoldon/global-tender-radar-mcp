@@ -7,7 +7,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY .actor ./.actor
 COPY src ./src
-COPY README.md ./
+COPY pyproject.toml README.md LICENSE ./
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1

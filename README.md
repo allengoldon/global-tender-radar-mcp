@@ -1,5 +1,7 @@
 # Global Public Procurement & Tender Radar (UK FTS + World Bank) MCP
 
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.allengoldon%2Fglobal--tender--radar--mcp-0ea5e9)](https://github.com/allengoldon/global-tender-radar-mcp) [![Glama MCP](https://img.shields.io/badge/Glama-MCP_Ready-10b981)](https://glama.ai/mcp/servers) [![Cline Install](https://img.shields.io/badge/Cline-llms--install.md-6366f1)](./llms-install.md) [![Hosted HTTP MCP](https://img.shields.io/badge/Apify_Standby-%2Fmcp_Streamable_HTTP-f59e0b)](https://mcp.apify.com/?actors=devpulse_labs/global-tender-radar-mcp) [![License: MIT](https://img.shields.io/badge/License-MIT-slate)](./LICENSE)
+
 **Monitor live government and multilateral procurement tenders across the official UK Find a Tender Service (OCDS 1.1 API) and World Bank Procurement Notices API v2 with deadline urgency scoring, value filtering, and cross-source deduplication — zero scraping, zero API keys.**
 
 | ☁️ Try Hosted Cloud MCP (24×7) | ⚡ Run Zero-Install via `uvx` | 📄 White-Label Preview & Starter Kit |
@@ -24,12 +26,12 @@ Running `global-tender-radar-mcp` normalizes UK Find a Tender OCDS releases and 
   "stage": "tender",
   "estimated_value": 2400000.0,
   "currency": "GBP",
-  "deadline_date": "2027-01-12T17:00:00Z",
-  "days_until_deadline": 14,
+  "deadline_date": "2027-01-22T17:00:00Z",
+  "days_until_deadline": 20,
   "urgency_tier": "high",
   "matched_keywords": ["cloud", "software"],
   "priority_score": 88.5,
-  "notice_url": "https://www.find-tender.service.gov.uk/Notice/048219-2026"
+  "notice_url": "https://www.find-tender.service.gov.uk/Notice/004192-2027"
 }
 ```
 
@@ -37,7 +39,7 @@ Sample `TENDER_BRIEF.md` Top Ranked Opportunities:
 
 | # | Score | Urgency | Source | Country | Est. Value | Deadline (UTC) | Title |
 | ---: | ---: | --- | --- | --- | --- | --- | --- |
-| 1 | 88.5 | high | `uk_fts` | United Kingdom | GBP 2,400,000 | 2027-01-12 (14d) | [Cloud Security Telemetry & Zero-Trust SOC Modernization](https://www.find-tender.service.gov.uk/Notice/048219-2026) |
+| 1 | 88.5 | high | `uk_fts` | United Kingdom | GBP 2,400,000 | 2027-01-22 (20d) | [Cloud Security Telemetry & Zero-Trust SOC Modernization](https://www.find-tender.service.gov.uk/Notice/004192-2027) |
 
 ---
 
@@ -66,7 +68,17 @@ python3 -B -m src.main \
   --output-md ./out/TENDER_BRIEF.md
 ```
 
-### 2. VS Code (`.vscode/mcp.json`)
+### 2. Claude Code CLI (One-Command Setup — Local `uvx` or Hosted HTTP)
+
+```bash
+# Option A: Zero-clone local stdio via uvx (no API key required)
+claude mcp add global-tender-radar -- uvx --from git+https://github.com/allengoldon/global-tender-radar-mcp global-tender-radar-mcp --mcp
+
+# Option B: Direct Apify Hosted Streamable HTTP MCP (24x7 Standby)
+claude mcp add --transport http global-tender-radar "https://mcp.apify.com/?actors=devpulse_labs/global-tender-radar-mcp"
+```
+
+### 3. VS Code (`.vscode/mcp.json`)
 
 ```json
 {
@@ -85,7 +97,9 @@ python3 -B -m src.main \
 }
 ```
 
-### 3. Claude Desktop / Cursor / Windsurf (`mcp.json`)
+### 4. Claude Desktop, Cursor, Windsurf & Cline (`mcpServers`)
+
+Paste into **`claude_desktop_config.json`** (Claude Desktop), **`.cursor/mcp.json`** (Cursor), **`~/.codeium/windsurf/mcp_config.json`** (Windsurf), or **`cline_mcp_settings.json`** (Cline — see also AI auto-install guide [`llms-install.md`](./llms-install.md)):
 
 ```json
 {
@@ -103,11 +117,12 @@ python3 -B -m src.main \
 }
 ```
 
-### 4. Hosted Cloud MCP (24×7 Zero-Maintenance)
+### 5. Hosted Streamable JSON-RPC 2.0 HTTP Mode (`/mcp` & `/healthz`)
 
-- **One-Click Cloud MCP:** [`https://mcp.apify.com/?actors=devpulse_labs/global-tender-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/global-tender-radar-mcp)
+- **One-Click Cloud MCP (Apify Standby / Smithery Direct-Connect):** [`https://mcp.apify.com/?actors=devpulse_labs/global-tender-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/global-tender-radar-mcp)
 - **Apify Store Actor:** [`https://apify.com/devpulse_labs/global-tender-radar-mcp`](https://apify.com/devpulse_labs/global-tender-radar-mcp)
-
+- **Local Self-Hosted HTTP MCP:** `python3 -B -m src.main --mcp-http --http-host 127.0.0.1 --http-port 8080`
+- **Cline AI Agent Auto-Install Spec & 400×400 Marketplace Icon:** [`llms-install.md`](./llms-install.md) · [`assets/icon-400.png`](./assets/icon-400.png)
 ---
 
 ## Free CLI/MCP vs. Commercial Production Kits ($29–$49 / $99–$149 Bundle)
